@@ -1,0 +1,103 @@
+/* Style commun aux deux pages (accueil + carte).
+   Polices du site d'origine : Oswald (titres) et Lato (texte).
+   Couleurs reprises de la déco : murs crème, store bordeaux, carrelage terracotta. */
+:root {
+  --creme: #f7f1e8;
+  --creme-fonce: #efe5d6;
+  --encre: #2a1f1a;
+  --bordeaux: #8f2d2a;
+  --terracotta: #c4835a;
+  --gris: #6f645b;
+  --gris-clair: #cdbfae; /* texte sur fond foncé */
+  --ligne: #e0d3c0;
+  --arche: 999px 999px 18px 18px; /* forme des arches de la salle */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  font-family: "Lato", system-ui, sans-serif;
+  background: var(--creme);
+  color: var(--encre);
+  line-height: 1.7;
+  font-size: 17px;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, .logo, .bouton, nav a, .surtitre {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 500;
+}
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.15; margin: 8px 0 18px; }
+.surtitre { font-size: .8rem; letter-spacing: .2em; color: var(--bordeaux); }
+.conteneur { width: min(1100px, 100% - 40px); margin-inline: auto; }
+section { padding: 96px 0; }
+
+/* Bande en damier, comme le carrelage de la salle */
+.damier {
+  height: 16px;
+  background: repeating-conic-gradient(var(--terracotta) 0 25%, var(--creme) 0 50%) 0 0 / 16px 16px;
+  opacity: .55;
+}
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: .85rem;
+  text-decoration: none;
+  transition: transform .15s, background .15s, color .15s;
+}
+.bouton:hover { transform: translateY(-2px); }
+.bouton-plein { background: var(--bordeaux); color: #fff; }
+.bouton-plein:hover { background: #75231f; }
+.bouton-contour { border-color: var(--encre); }
+.bouton-contour:hover { background: var(--encre); color: var(--creme); }
+.bouton-clair { border-color: #fff; color: #fff; }
+.bouton-clair:hover { background: #fff; color: var(--encre); }
+
+/* ---------- En-tête ---------- */
+/* Sur l'accueil, il flotte par-dessus la grande photo (texte blanc).
+   Sur la page carte, il a la classe "plein" : fond crème et collé en haut. */
+header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; color: #fff; }
+header.plein {
+  position: sticky; color: var(--encre);
+  background: rgba(247, 241, 232, .94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ligne);
+}
+.barre { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+.logo { font-size: 1.15rem; letter-spacing: .2em; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 28px; }
+nav a { text-decoration: none; font-size: .82rem; }
+nav a:not(.bouton):hover { opacity: .65; }
+nav .bouton { padding: 9px 20px; }
+
+/* ---------- Lignes de la carte (nom ....... prix) ---------- */
+.plat { margin-bottom: 14px; }
+.plat-ligne { display: flex; align-items: baseline; gap: 8px; font-weight: 700; }
+.plat-ligne::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #bba98f; }
+.plat-ligne .prix { order: 2; }
+.plat small { display: block; color: var(--gris); font-size: .9rem; }
+
+/* ---------- Pied de page ---------- */
+footer { padding: 30px 0; font-size: .85rem; color: var(--gris); }
+footer .conteneur { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+/* Bouton Réserver collé en bas de l'écran sur téléphone */
+.reserver-mobile { display: none; }
+
+@media (max-width: 800px) {
+  section { padding: 72px 0; }
+  nav { display: none; } /* sur téléphone, le bouton Réserver du bas suffit */
+  .reserver-mobile {
+    display: block; text-align: center;
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20;
+    box-shadow: 0 10px 30px rgba(42, 31, 26, .3);
+  }
+  footer { padding-bottom: 96px; }
+}

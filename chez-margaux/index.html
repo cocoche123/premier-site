@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chez Margaux — Cuisine de partage à Sceaux</title>
+  <meta name="description" content="Chez Margaux, restaurant de cuisine de partage à Sceaux, à l'angle de la rue Houdan. Assiettes à partager (ou pas !), cuisine faite avec le cœur.">
+  <!-- Maquette : on demande à Google de ne pas l'indexer tant que Margaux ne l'a pas validée -->
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles propres à la page d'accueil */
+
+    /* Grande photo plein écran, la même que sur le site actuel.
+       À FAIRE : une fois l'accord de Margaux, enregistrer la photo dans images/ et changer l'adresse ici. */
+    .accueil {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid; place-items: center; text-align: center;
+      color: #fff;
+      background:
+        linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .5)),
+        url("https://www.chezmargaux.fr/i/chez-margaux/3/7/9/3/8/7/1/5/4/9/5/4/3/1760090752_482/91f6faa3c60b39901766092ad14b0355.small_original.jpg") center / cover;
+      padding: 120px 20px 80px;
+    }
+    .accueil h1 { font-size: clamp(2.6rem, 8vw, 5rem); font-weight: 600; line-height: 1.1; }
+    .accueil .surtitre { color: #fff; font-size: clamp(.85rem, 2vw, 1.05rem); margin: 14px 0 36px; letter-spacing: .3em; }
+    .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Le principe */
+    .principe { background: var(--encre); color: var(--creme); text-align: center; }
+    .principe .surtitre { color: var(--terracotta); }
+    .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; text-align: left; }
+    .etape { border-top: 1px solid #4a3d35; padding-top: 20px; }
+    .etape span { font-family: "Oswald", sans-serif; font-size: 2rem; color: var(--terracotta); line-height: 1; }
+    .etape h3 { font-size: 1.1rem; margin: 10px 0 6px; }
+    .etape p { color: var(--gris-clair); font-size: .97rem; }
+
+    /* L'histoire */
+    .histoire .conteneur { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+    .photo-arche { border-radius: var(--arche); overflow: hidden; aspect-ratio: 1 / 1; }
+    .photo-arche img { width: 100%; height: 100%; object-fit: cover; }
+    .histoire p { margin-bottom: 14px; color: var(--gris); }
+    .valeurs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; list-style: none; }
+    .valeurs li {
+      font-size: .85rem; padding: 6px 14px; border-radius: 999px;
+      background: var(--creme-fonce); border: 1px solid var(--ligne);
+    }
+
+    /* Aperçu de la carte */
+    .apercu { background: var(--creme-fonce); text-align: center; }
+    .apercu > .conteneur > p { color: var(--gris); }
+    .plats-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin: 40px 0; }
+    .plats-photos img { border-radius: 18px; aspect-ratio: 16 / 11; width: 100%; object-fit: cover; }
+
+    /* Infos pratiques */
+    .infos { background: var(--encre); color: var(--creme); }
+    .infos .surtitre { color: var(--terracotta); }
+    .infos-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 30px; }
+    .infos h3 { font-size: 1rem; color: var(--terracotta); margin-bottom: 14px; }
+    .infos p, .infos li { color: var(--gris-clair); }
+    .infos a { color: var(--creme); }
+    .infos ul { list-style: none; }
+    .infos li::before { content: "— "; color: var(--terracotta); }
+    .horaires { width: 100%; border-collapse: collapse; }
+    .horaires td { padding: 8px 0; border-bottom: 1px solid #4a3d35; vertical-align: top; color: var(--gris-clair); }
+    .horaires td:last-child { text-align: right; }
+    .horaires tr.aujourdhui td { color: #fff; font-weight: 700; }
+    .privatisation {
+      margin-top: 44px; padding: 24px 30px; border-radius: 18px; background: var(--bordeaux);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .privatisation p { color: #fff; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+    .privatisation .bouton { background: var(--creme); color: var(--bordeaux); }
+
+    @media (max-width: 800px) {
+      .etapes, .infos-grille, .plats-photos { grid-template-columns: 1fr; }
+      .histoire .conteneur { grid-template-columns: 1fr; gap: 36px; }
+      .photo-arche { aspect-ratio: 4 / 3; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="conteneur barre">
+      <a href="index.html" class="logo">Chez Margaux</a>
+      <nav>
+        <a href="#principe">Le principe</a>
+        <a href="carte.html">La carte</a>
+        <a href="#infos">Infos &amp; accès</a>
+        <a class="bouton bouton-plein" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- GRANDE PHOTO -->
+  <section class="accueil">
+    <div>
+      <h1>Chez Margaux</h1>
+      <p class="surtitre">Cuisine de partage &nbsp;|&nbsp; Sceaux</p>
+      <div class="boutons">
+        <a class="bouton bouton-plein" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver une table</a>
+        <a class="bouton bouton-clair" href="carte.html">Voir la carte</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LE PRINCIPE -->
+  <section class="principe" id="principe">
+    <div class="conteneur">
+      <p class="surtitre">Le principe</p>
+      <h2>Des assiettes à partager (ou pas&nbsp;!)</h2>
+      <div class="etapes">
+        <div class="etape">
+          <span>01</span>
+          <h3>On commande pour la table</h3>
+          <p>Plusieurs assiettes, posées au centre.</p>
+        </div>
+        <div class="etape">
+          <span>02</span>
+          <h3>Chacun pioche</h3>
+          <p>Tout le monde goûte à tout. Ou garde son assiette, c'est permis.</p>
+        </div>
+        <div class="etape">
+          <span>03</span>
+          <h3>On se laisse guider</h3>
+          <p>L'équipe vous conseille plats, vins et cocktails sans alcool.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L'HISTOIRE -->
+  <section class="histoire">
+    <div class="conteneur">
+      <div class="photo-arche">
+        <!-- Photo de la salle. Ancienne photo : images/devanture.jpg -->
+        <img src="images/salle.webp" alt="La salle : banquette, tables en marbre et carrelage en damier">
+      </div>
+      <div>
+        <p class="surtitre">L'histoire</p>
+        <h2>Une table de famille, ouverte à tous</h2>
+        <p>Chez Margaux, on a toujours rempli la table de petits plats pour que chacun pioche. Le restaurant est né de cette idée, en 2025, à l'angle de la rue Houdan.</p>
+        <p>Des produits bruts, de saison, cuisinés avec le cœur.</p>
+        <ul class="valeurs">
+          <li>Fait maison</li>
+          <li>Produits de saison</li>
+          <li>Terrasse</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="damier"></div>
+
+  <!-- APERÇU DE LA CARTE -->
+  <section class="apercu">
+    <div class="conteneur">
+      <p class="surtitre">La carte</p>
+      <h2>La mer, la terre, les légumes</h2>
+      <p>Une carte courte qui change au fil des saisons.</p>
+      <div class="plats-photos">
+        <img src="images/joue-de-boeuf.jpg" alt="Joue de bœuf à la bourguignonne et écrasé de pommes de terre">
+        <img src="images/blanquette.jpg" alt="Blanquette de veau et riz japonais">
+      </div>
+      <a class="bouton bouton-plein" href="carte.html">Voir toute la carte</a>
+    </div>
+  </section>
+
+  <!-- INFOS PRATIQUES -->
+  <section class="infos" id="infos">
+    <div class="conteneur">
+      <p class="surtitre">Infos &amp; accès</p>
+      <h2>On vous attend</h2>
+      <div class="infos-grille">
+        <div>
+          <h3>Horaires</h3>
+          <!-- data-jour : 0 = dimanche, 1 = lundi… sert à mettre le jour actuel en blanc -->
+          <table class="horaires">
+            <tr data-jour="1,2"><td>Lun – Mar</td><td>Fermé</td></tr>
+            <tr data-jour="3"><td>Mercredi</td><td>12h – 14h<br>18h30 – 21h45</td></tr>
+            <tr data-jour="4,5,6"><td>Jeu – Sam</td><td>12h – 14h<br>18h30 – 21h30</td></tr>
+            <tr data-jour="0"><td>Dimanche</td><td>12h – 15h</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Nous trouver</h3>
+          <p>1 rue Marguerite Renaudin<br>92330 Sceaux</p>
+          <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Chez+Margaux+1+rue+Marguerite+Renaudin+92330+Sceaux" target="_blank" rel="noopener">Itinéraire →</a></p>
+          <p style="margin-top:14px"><a href="tel:+33669957616">06 69 95 76 16</a><br><a href="https://www.instagram.com/chezmargaux__/" target="_blank" rel="noopener">Instagram</a></p>
+        </div>
+        <div>
+          <h3>Sur place</h3>
+          <ul>
+            <li>Terrasse</li>
+            <li>Accès PMR</li>
+            <li>Climatisation</li>
+            <li>CB, sans contact, espèces</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="privatisation">
+        <p>Groupes &amp; privatisation</p>
+        <a class="bouton" href="tel:+33669957616">Nous appeler</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="conteneur">
+      <span>© 2026 Chez Margaux</span>
+      <span>Maquette proposée par Côme</span>
+    </div>
+  </footer>
+
+  <a class="bouton bouton-plein reserver-mobile" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver une table</a>
+
+  <script>
+    // Met en valeur la ligne des horaires qui correspond au jour d'aujourd'hui.
+    // getDay() renvoie 0 pour dimanche, 1 pour lundi… 6 pour samedi.
+    const jour = String(new Date().getDay());
+    document.querySelectorAll(".horaires tr").forEach(function (ligne) {
+      if (ligne.dataset.jour.split(",").includes(jour)) ligne.classList.add("aujourdhui");
+    });
+  </script>
+</body>
+</html>
