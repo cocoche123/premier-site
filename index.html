@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- À MODIFIER : nom + ville du commerce (c'est ce que Google affiche) -->
+  <title>Le Petit Comptoir — Bistrot à Sceaux</title>
+  <meta name="description" content="Bistrot de quartier à Sceaux : cuisine maison, produits de saison. Horaires, carte et réservation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --creme: #f6f0e6;
+      --encre: #1f1a17;
+      --brique: #b5452b;
+      --olive: #5d6b3a;
+      --gris: #6e655d;
+      --ligne: #e2d8c8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--creme); color: var(--encre); line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; line-height: 1.1; }
+    a { color: inherit; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre du haut */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(246,240,230,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ligne); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: 'Fraunces', serif; font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+    nav a { text-decoration: none; margin-left: 24px; font-weight: 500; font-size: .95rem; }
+    nav a:hover { color: var(--brique); }
+
+    /* Bandeau principal */
+    .hero { padding: 96px 0 80px; }
+    .hero .kicker { color: var(--olive); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+    .hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); margin: 16px 0 24px; max-width: 14ch; }
+    .hero p { font-size: 1.15rem; color: var(--gris); max-width: 52ch; }
+    .boutons { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    .btn-plein { background: var(--brique); color: #fff; }
+    .btn-plein:hover { background: #973720; }
+    .btn-contour { border: 2px solid var(--encre); }
+    .btn-contour:hover { background: var(--encre); color: var(--creme); }
+
+    section { padding: 72px 0; border-top: 1px solid var(--ligne); }
+    section h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 32px; }
+
+    /* Carte */
+    .carte { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+    .carte h3 { font-size: 1.3rem; color: var(--brique); margin-bottom: 16px; }
+    .plat { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--ligne); }
+    .plat span:last-child { font-weight: 600; white-space: nowrap; }
+    .plat small { display: block; color: var(--gris); }
+
+    /* Infos pratiques */
+    .infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+    .infos h3 { font-size: 1.2rem; margin-bottom: 12px; }
+    .horaires div { display: flex; justify-content: space-between; padding: 6px 0; }
+    .carte-google { width: 100%; height: 280px; border: 0; border-radius: 12px; margin-top: 32px; }
+
+    footer { padding: 32px 0; color: var(--gris); font-size: .9rem; border-top: 1px solid var(--ligne); }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+      .hero { padding: 64px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a href="#" class="logo">Le Petit Comptoir</a>
+      <nav>
+        <a href="#carte">La carte</a>
+        <a href="#infos">Horaires &amp; accès</a>
+        <a href="tel:+33100000000">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- BANDEAU : la première chose qu'on voit -->
+    <div class="hero">
+      <div class="wrap">
+        <p class="kicker">Bistrot de quartier · Sceaux</p>
+        <h1>Cuisine maison, produits de saison.</h1>
+        <p>Une ardoise qui change chaque semaine, des plats faits sur place et un accueil comme à la maison. À deux pas du marché.</p>
+        <div class="boutons">
+          <a href="tel:+33100000000" class="btn btn-plein">Réserver une table</a>
+          <a href="#carte" class="btn btn-contour">Voir la carte</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTE : à remplacer par les vrais plats et prix -->
+    <section id="carte">
+      <div class="wrap">
+        <h2>La carte</h2>
+        <div class="carte">
+          <div>
+            <h3>Entrées</h3>
+            <div class="plat"><span>Œuf mayo maison<small>Œufs fermiers, herbes fraîches</small></span><span>7 €</span></div>
+            <div class="plat"><span>Velouté du moment<small>Selon le marché</small></span><span>8 €</span></div>
+            <div class="plat"><span>Terrine de campagne<small>Pickles, pain grillé</small></span><span>9 €</span></div>
+          </div>
+          <div>
+            <h3>Plats</h3>
+            <div class="plat"><span>Bœuf bourguignon<small>Purée maison</small></span><span>19 €</span></div>
+            <div class="plat"><span>Poisson du jour<small>Légumes rôtis, beurre blanc</small></span><span>21 €</span></div>
+            <div class="plat"><span>Risotto aux champignons<small>Végétarien</small></span><span>17 €</span></div>
+          </div>
+          <div>
+            <h3>Desserts</h3>
+            <div class="plat"><span>Mousse au chocolat</span><span>7 €</span></div>
+            <div class="plat"><span>Tarte du jour</span><span>8 €</span></div>
+            <div class="plat"><span>Café gourmand</span><span>9 €</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFOS PRATIQUES : horaires, adresse, téléphone -->
+    <section id="infos">
+      <div class="wrap">
+        <h2>Horaires &amp; accès</h2>
+        <div class="infos">
+          <div class="horaires">
+            <h3>Horaires</h3>
+            <div><span>Lundi</span><span>Fermé</span></div>
+            <div><span>Mardi – Vendredi</span><span>12h–14h30 · 19h–22h30</span></div>
+            <div><span>Samedi</span><span>12h–15h · 19h–23h</span></div>
+            <div><span>Dimanche</span><span>12h–15h</span></div>
+          </div>
+          <div>
+            <h3>Adresse</h3>
+            <p>12 rue Houdan<br>92330 Sceaux</p>
+            <h3 style="margin-top:24px">Contact</h3>
+            <p><a href="tel:+33100000000">01 00 00 00 00</a><br>
+               <a href="mailto:contact@exemple.fr">contact@exemple.fr</a></p>
+          </div>
+        </div>
+        <!-- Carte Google gratuite, sans clé : remplace l'adresse après q= -->
+        <iframe class="carte-google" loading="lazy"
+          src="https://maps.google.com/maps?q=12+rue+Houdan+92330+Sceaux&output=embed"
+          title="Plan d'accès"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Le Petit Comptoir · Site réalisé par Côme</div>
+  </footer>
+
+</body>
+</html>
