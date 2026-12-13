@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La carte — Chez Margaux, Sceaux</title>
+  <meta name="description" content="La carte de Chez Margaux à Sceaux : assiettes à partager, desserts maison, cocktails et boissons sans alcool.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Styles propres à la page de la carte */
+    main { padding: 72px 0 90px; }
+    .tete { text-align: center; margin-bottom: 52px; }
+    .tete h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 600; }
+    .tete p { color: var(--gris); margin-top: 8px; }
+
+    /* Deux colonnes sur ordi, une seule sur téléphone */
+    .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; max-width: 900px; margin: 0 auto; }
+    .rubrique h2 {
+      font-size: 1.15rem; color: var(--bordeaux);
+      padding-bottom: 8px; margin: 0 0 16px;
+      border-bottom: 1px solid var(--ligne);
+    }
+    /* Ici le prix est le 2e <span> : on place les pointillés entre le nom et le prix */
+    .plat-ligne::after { order: 1; }
+    .plat-ligne span:last-child:not(:first-child) { order: 2; }
+    /* Pas de prix sur la ligne (ex. cocktails, prix dans le titre) : pas de pointillés */
+    .plat-ligne:has(span:only-child)::after { display: none; }
+
+    .boissons { padding: 72px 0 90px; }
+    .note { text-align: center; color: var(--gris); font-size: .9rem; margin-top: 50px; }
+    .fin { text-align: center; margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    @media (max-width: 800px) {
+      .menu { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="plein">
+    <div class="conteneur barre">
+      <a href="index.html" class="logo">Chez Margaux</a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="index.html#infos">Infos &amp; accès</a>
+        <a class="bouton bouton-plein" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- À METTRE À JOUR : la carte change souvent, il suffit de modifier les noms et les prix ci-dessous -->
+  <main class="conteneur">
+    <div class="tete">
+      <h1>La carte</h1>
+      <p>À partager… ou pas. La carte évolue au fil des saisons.</p>
+    </div>
+
+    <div class="menu">
+      <div class="rubrique">
+        <h2>La mer</h2>
+        <div class="plat"><div class="plat-ligne"><span>Ceviche de poisson du jour</span><span>18</span></div><small>Sauce crémeuse au lait de coco et agrumes</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Maquereaux en gravlax</span><span>14</span></div><small>Huile d'aneth</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Filet de turbot snacké</span><span>24</span></div><small>Jus court au romarin &amp; citron</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>La terre</h2>
+        <div class="plat"><div class="plat-ligne"><span>Fricassée de filet de bœuf</span><span>24</span></div><small>Sauce cèpes et morilles</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Tataki de bœuf</span><span>19</span></div><small>Sauce teriyaki</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Les légumes</h2>
+        <div class="plat"><div class="plat-ligne"><span>Aubergines confites</span><span>15</span></div><small>Sauce crémeuse</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Poireaux fondants</span><span>14</span></div><small>Vinaigrette persillée</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Les accompagnements</h2>
+        <div class="plat"><div class="plat-ligne"><span>Frites maison</span><span>6</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Assiette de légumes</span><span>6</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Bol de riz japonais</span><span>5</span></div></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Pour grignoter</h2>
+        <div class="plat"><div class="plat-ligne"><span>Planche franco-ibérique</span><span>24</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Planche de jambon Bellota 36 mois</span><span>24</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Assiette de 3 fromages affinés</span><span>8</span></div></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Les desserts</h2>
+        <div class="plat"><div class="plat-ligne"><span>Fondant au chocolat</span><span>10</span></div><small>Crème anglaise maison</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Panna cotta</span><span>9</span></div><small>Coulis de fruits</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Cheesecake</span><span>10</span></div></div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="damier"></div>
+
+  <!-- Les boissons -->
+  <div class="conteneur boissons">
+
+    <div class="tete">
+      <h1>Boissons</h1>
+    </div>
+
+    <div class="menu">
+      <div class="rubrique">
+        <h2>Cocktails · 10</h2>
+        <div class="plat"><div class="plat-ligne"><span>Apérol Spritz</span></div><small>Prosecco, Apérol, eau gazeuse</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Limoncello Spritz</span></div><small>Prosecco, limoncello, eau gazeuse</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Cocktails sans alcool · 8</h2>
+        <div class="plat"><div class="plat-ligne"><span>Tropical Kiss</span></div><small>Orange, ananas, fraise</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Virgin abricot</span></div><small>Jus d'abricot, crème coco</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Virgin mojito</span></div><small>Menthe, citron, sucre</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Virgin colada</span></div><small>Ananas, coco, sucre de canne</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Les bulles · 14 cl</h2>
+        <div class="plat"><div class="plat-ligne"><span>Vouvray</span><span>7,50</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Champagne Lebrun</span><span>10</span></div><small>Cuvée Tradition</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Bières pression · 25 / 50 cl</h2>
+        <div class="plat"><div class="plat-ligne"><span>La Bouledogue Blonde</span><span>5 / 7</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>La Bouledogue DDH IPA</span><span>6,50 / 9</span></div></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Jus bio &amp; cidre · 6</h2>
+        <div class="plat"><div class="plat-ligne"><span>Jus Le Coq Toqué</span></div><small>Ananas, poire, abricot, pomme, tomate romarin</small></div>
+        <div class="plat"><div class="plat-ligne"><span>Cidre brut bio Goëllan</span></div><small>33 cl</small></div>
+      </div>
+
+      <div class="rubrique">
+        <h2>Softs &amp; boissons chaudes</h2>
+        <div class="plat"><div class="plat-ligne"><span>Coca-Cola, Coca-Cola zéro</span><span>5</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Limonade artisanale</span><span>5</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Perrier 33 cl</span><span>4</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Tensaï Tea bio</span><span>6</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Indian Tonic, Ginger beer</span><span>5</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Café / déca</span><span>2,50</span></div></div>
+        <div class="plat"><div class="plat-ligne"><span>Thé</span><span>4</span></div></div>
+      </div>
+    </div>
+
+    <p class="note">Prix en euros, service compris. Pensez à signaler vos allergies à l'équipe.</p>
+
+    <div class="fin">
+      <a class="bouton bouton-plein" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver une table</a>
+      <a class="bouton bouton-contour" href="index.html">Retour à l'accueil</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="conteneur">
+      <span>© 2026 Chez Margaux</span>
+      <span>Maquette proposée par Côme</span>
+    </div>
+  </footer>
+
+  <a class="bouton bouton-plein reserver-mobile" href="https://bookings.zenchef.com/results?rid=379387" target="_blank" rel="noopener">Réserver</a>
+</body>
+</html>
